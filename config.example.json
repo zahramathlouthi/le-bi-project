@@ -1,7 +1,7 @@
 {
   "host": "localhost",
   "port": 5432,
-  "database": "le_bi_dw",
+  "database": "dw_commandes",
   "user": "postgres",
   "password": ""
 }
