@@ -15,7 +15,7 @@ Helpers for the interface:
 
 Sources:
     data/Projet3.csv   (required)  orders, separator ";"
-    data/pays.csv      (optional)  country reference: code_pays;nom_pays;continent
+    data/pays.csv      (optional)  country reference: code_pays;nom_pays
                                    -> second source = multi-source bonus
 The ETL is re-runnable: it empties the warehouse tables before loading.
 """
@@ -164,7 +164,7 @@ def extract_transform(path, log):
 
 
 def load_country_reference(log):
-    """Second source (optional): data/pays.csv with code_pays;nom_pays[;continent]."""
+    """Second source (optional): data/pays.csv with code_pays;nom_pays -> dim_pays.libelle_pays."""
     if not COUNTRY_FILE.exists():
         log("Référentiel pays (data/pays.csv) absent : libellés par défaut 'Pays <code>'")
         return {}
@@ -176,8 +176,7 @@ def load_country_reference(log):
     mapping = {}
     for _, r in ref.iterrows():
         try:
-            mapping[int(r["code_pays"])] = (r["nom_pays"].strip(),
-                                            (r.get("continent") or "Non renseigné").strip())
+            mapping[int(r["code_pays"])] = r["nom_pays"].strip()
         except ValueError:
             continue
     log(f"Référentiel pays chargé : {len(mapping)} pays (source n°2)")
@@ -238,36 +237,39 @@ def run(cfg, progress_cb=None, log_cb=None, source_files=None):
         target.setasdefault()
 
         cur = conn.cursor()
-        cur.execute("TRUNCATE fact_commande, dim_date, dim_fournisseur, dim_adresse, dim_pays "
-                    "RESTART IDENTITY CASCADE")
+        cur.execute("TRUNCATE fact_commande, dim_date, dim_fournisseur, dim_adresse, dim_pays CASCADE")
         log("Tables de l'entrepôt vidées (rechargement complet)")
+        # dim_heure: 24 fixed rows (re-created here in case schema.sql did not fill it)
+        cur.execute("INSERT INTO dim_heure (heure_key, tranche) "
+                    "SELECT h, CASE WHEN h <= 5 THEN 'Nuit' WHEN h <= 11 THEN 'Matin' "
+                    "WHEN h <= 17 THEN 'Après-midi' ELSE 'Soir' END "
+                    "FROM generate_series(0, 23) AS h ON CONFLICT (heure_key) DO NOTHING")
 
         dim_date = CachedDimension(
-            name="dim_date", key="date_id",
+            name="dim_date", key="date_key",
             attributes=["date_complete", "jour", "mois", "nom_mois", "trimestre", "annee", "decennie"],
             lookupatts=["date_complete"],
             idfinder=lambda row, namemapping: int(row["date_complete"].strftime("%Y%m%d")))
         dim_fournisseur = CachedDimension(
-            name="dim_fournisseur", key="fournisseur_id",
+            name="dim_fournisseur", key="fournisseur_key",
             attributes=["nom_fournisseur"], lookupatts=["nom_fournisseur"])
         dim_adresse = CachedDimension(
-            name="dim_adresse", key="adresse_id",
+            name="dim_adresse", key="adresse_key",
             attributes=["adresse"], lookupatts=["adresse"])
         dim_pays = CachedDimension(
-            name="dim_pays", key="pays_id",
-            attributes=["code_pays", "nom_pays", "continent"], lookupatts=["code_pays"])
+            name="dim_pays", key="pays_key",
+            attributes=["code_pays", "libelle_pays"], lookupatts=["code_pays"])
         fact = FactTable(
             name="fact_commande",
-            keyrefs=["id_commande", "date_id", "heure_id", "fournisseur_id", "adresse_id",
-                     "pays_origine_id", "pays_livraison_id"],
+            keyrefs=["id_commande", "date_key", "heure_key", "fournisseur_key", "adresse_key",
+                     "pays_origine_key", "pays_livraison_key"],
             measures=["qte", "prix_commande", "temps_livraison_min", "prix_unitaire"])
 
         # --- 1. dimensions ---------------------------------------------------
         def pays_row(code):
             if code == UNKNOWN_COUNTRY:
-                return {"code_pays": 0, "nom_pays": "Inconnu", "continent": "Non renseigné"}
-            nom, continent = countries.get(code, (f"Pays {code}", "Non renseigné"))
-            return {"code_pays": code, "nom_pays": nom, "continent": continent}
+                return {"code_pays": 0, "libelle_pays": "Inconnu"}
+            return {"code_pays": code, "libelle_pays": countries.get(code, f"Pays {code}")}
 
         pays_ids = {}
         for code in sorted(set(df["code_origine"]) | set(df["code_livraison"])):
@@ -302,12 +304,12 @@ def run(cfg, progress_cb=None, log_cb=None, source_files=None):
         for n, r in enumerate(df.itertuples(index=False), start=1):
             fact.insert({
                 "id_commande": r.id_commande,
-                "date_id": date_ids[r.date_heure.date()],
-                "heure_id": r.date_heure.hour,
-                "fournisseur_id": fourn_ids[r.NomFournisseur],
-                "adresse_id": adr_ids[r.adresse],
-                "pays_origine_id": pays_ids[r.code_origine],
-                "pays_livraison_id": pays_ids[r.code_livraison],
+                "date_key": date_ids[r.date_heure.date()],
+                "heure_key": r.date_heure.hour,
+                "fournisseur_key": fourn_ids[r.NomFournisseur],
+                "adresse_key": adr_ids[r.adresse],
+                "pays_origine_key": pays_ids[r.code_origine],
+                "pays_livraison_key": pays_ids[r.code_livraison],
                 "qte": float(r.qte),
                 "prix_commande": float(r.prix_commande),
                 "temps_livraison_min": float(r.temps_livraison_min),

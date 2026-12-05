@@ -90,17 +90,17 @@ if history is not None:
 
 st.subheader("⬇️ Exporter les données de l'entrepôt")
 EXPORT_QUERY = """
-SELECT f.id_commande, d.date_complete, d.annee, d.trimestre, d.mois, h.heure_id AS heure,
-       h.tranche_horaire, fo.nom_fournisseur, a.adresse,
-       po.nom_pays AS pays_origine, pl.nom_pays AS pays_livraison,
+SELECT f.id_commande, d.date_complete, d.annee, d.trimestre, d.mois, h.heure_key AS heure,
+       h.tranche, fo.nom_fournisseur, a.adresse,
+       po.libelle_pays AS pays_origine, pl.libelle_pays AS pays_livraison,
        f.qte, f.prix_commande, f.temps_livraison_min, f.prix_unitaire
 FROM fact_commande f
-JOIN dim_date d         ON d.date_id = f.date_id
-JOIN dim_heure h        ON h.heure_id = f.heure_id
-JOIN dim_fournisseur fo ON fo.fournisseur_id = f.fournisseur_id
-JOIN dim_adresse a      ON a.adresse_id = f.adresse_id
-JOIN dim_pays po        ON po.pays_id = f.pays_origine_id
-JOIN dim_pays pl        ON pl.pays_id = f.pays_livraison_id
+JOIN dim_date d         ON d.date_key = f.date_key
+JOIN dim_heure h        ON h.heure_key = f.heure_key
+JOIN dim_fournisseur fo ON fo.fournisseur_key = f.fournisseur_key
+JOIN dim_adresse a      ON a.adresse_key = f.adresse_key
+JOIN dim_pays po        ON po.pays_key = f.pays_origine_key
+JOIN dim_pays pl        ON pl.pays_key = f.pays_livraison_key
 ORDER BY f.id_commande
 """
 if st.button("Préparer l'export"):
