@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="720" viewBox="0 0 1440 720" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="1440" height="720" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="24" font-weight="700" fill="#1B2631">Schéma en étoile — entrepôt des commandes fournisseurs</text>
+<text x="40" y="70" font-size="14" fill="#5B6B76">Base PostgreSQL le_bi_dw · 1 table de faits, 5 dimensions (dim_pays joue 2 rôles : origine et livraison)</text>
+<path d="M530,303.0 H467.0 V147.0 H380" fill="none" stroke="#9AA8B1" stroke-width="1.8"/>
+<text x="512" y="298.0" font-size="12" font-weight="600" fill="#5B6B76">N</text>
+<text x="386" y="142.0" font-size="12" font-weight="600" fill="#5B6B76">1</text>
+<path d="M530,329.0 H443.0 V547.0 H380" fill="none" stroke="#9AA8B1" stroke-width="1.8"/>
+<text x="512" y="324.0" font-size="12" font-weight="600" fill="#5B6B76">N</text>
+<text x="386" y="542.0" font-size="12" font-weight="600" fill="#5B6B76">1</text>
+<path d="M910,355.0 H1010 V147.0 H1080" fill="none" stroke="#9AA8B1" stroke-width="1.8"/>
+<text x="918" y="350.0" font-size="12" font-weight="600" fill="#5B6B76">N</text>
+<text x="1066" y="142.0" font-size="12" font-weight="600" fill="#5B6B76">1</text>
+<path d="M910,381.0 H1035 V317.0 H1080" fill="none" stroke="#9AA8B1" stroke-width="1.8"/>
+<text x="918" y="376.0" font-size="12" font-weight="600" fill="#5B6B76">N</text>
+<text x="1066" y="312.0" font-size="12" font-weight="600" fill="#5B6B76">1</text>
+<path d="M910,407.0 H955 V518.0 H1080" fill="none" stroke="#9AA8B1" stroke-width="1.8"/>
+<text x="918" y="402.0" font-size="12" font-weight="600" fill="#5B6B76">N</text>
+<text x="1066" y="513.0" font-size="12" font-weight="600" fill="#5B6B76">1</text>
+<text x="967" y="511.0" font-size="12" font-style="italic" fill="#0E7C7B">rôle : origine</text>
+<path d="M910,433.0 H935 V536.0 H1080" fill="none" stroke="#9AA8B1" stroke-width="1.8"/>
+<text x="918" y="428.0" font-size="12" font-weight="600" fill="#5B6B76">N</text>
+<text x="1066" y="551.0" font-size="12" font-weight="600" fill="#5B6B76">1</text>
+<text x="947" y="554.0" font-size="12" font-style="italic" fill="#0E7C7B">rôle : livraison</text>
+<rect x="43" y="94" width="340" height="262" rx="10" fill="#000" opacity="0.06"/>
+<rect x="40" y="90" width="340" height="262" rx="10" fill="#FFFFFF" stroke="#10262E" stroke-width="1.5"/>
+<path d="M40,100 a10,10 0 0 1 10,-10 h320 a10,10 0 0 1 10,10 v34 h-340 z" fill="#10262E"/>
+<text x="54" y="109" font-size="10" letter-spacing="1.2" fill="#CFE3E2">DIMENSION</text>
+<text x="54" y="127" font-size="16" font-weight="700" fill="#FFFFFF">dim_date</text>
+<rect x="52" y="138.0" width="28" height="18" rx="4" fill="#E07A2F"/>
+<text x="66" y="151.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="90" y="152.0" font-size="14" fill="#1B2631" font-weight="600">date_key</text>
+<text x="366" y="152.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="50" y1="160.0" x2="370" y2="160.0" stroke="#EEF1F3"/>
+<text x="90" y="178.0" font-size="14" fill="#1B2631" font-weight="400">date_complete</text>
+<text x="366" y="178.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">DATE</text>
+<line x1="50" y1="186.0" x2="370" y2="186.0" stroke="#EEF1F3"/>
+<text x="90" y="204.0" font-size="14" fill="#1B2631" font-weight="400">jour</text>
+<text x="366" y="204.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<line x1="50" y1="212.0" x2="370" y2="212.0" stroke="#EEF1F3"/>
+<text x="90" y="230.0" font-size="14" fill="#1B2631" font-weight="400">mois</text>
+<text x="366" y="230.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<line x1="50" y1="238.0" x2="370" y2="238.0" stroke="#EEF1F3"/>
+<text x="90" y="256.0" font-size="14" fill="#1B2631" font-weight="400">nom_mois</text>
+<text x="366" y="256.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">VARCHAR(12)</text>
+<line x1="50" y1="264.0" x2="370" y2="264.0" stroke="#EEF1F3"/>
+<text x="90" y="282.0" font-size="14" fill="#1B2631" font-weight="400">trimestre</text>
+<text x="366" y="282.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<line x1="50" y1="290.0" x2="370" y2="290.0" stroke="#EEF1F3"/>
+<text x="90" y="308.0" font-size="14" fill="#1B2631" font-weight="400">annee</text>
+<text x="366" y="308.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<line x1="50" y1="316.0" x2="370" y2="316.0" stroke="#EEF1F3"/>
+<text x="90" y="334.0" font-size="14" fill="#1B2631" font-weight="400">decennie</text>
+<text x="366" y="334.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<rect x="43" y="494" width="340" height="106" rx="10" fill="#000" opacity="0.06"/>
+<rect x="40" y="490" width="340" height="106" rx="10" fill="#FFFFFF" stroke="#10262E" stroke-width="1.5"/>
+<path d="M40,500 a10,10 0 0 1 10,-10 h320 a10,10 0 0 1 10,10 v34 h-340 z" fill="#10262E"/>
+<text x="54" y="509" font-size="10" letter-spacing="1.2" fill="#CFE3E2">DIMENSION</text>
+<text x="54" y="527" font-size="16" font-weight="700" fill="#FFFFFF">dim_heure</text>
+<rect x="52" y="538.0" width="28" height="18" rx="4" fill="#E07A2F"/>
+<text x="66" y="551.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="90" y="552.0" font-size="14" fill="#1B2631" font-weight="600">heure_key</text>
+<text x="366" y="552.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<line x1="50" y1="560.0" x2="370" y2="560.0" stroke="#EEF1F3"/>
+<text x="90" y="578.0" font-size="14" fill="#1B2631" font-weight="400">tranche</text>
+<text x="366" y="578.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">VARCHAR(12)</text>
+<rect x="533" y="224" width="380" height="340" rx="10" fill="#000" opacity="0.06"/>
+<rect x="530" y="220" width="380" height="340" rx="10" fill="#FFFFFF" stroke="#0E7C7B" stroke-width="1.5"/>
+<path d="M530,230 a10,10 0 0 1 10,-10 h360 a10,10 0 0 1 10,10 v34 h-380 z" fill="#0E7C7B"/>
+<text x="544" y="239" font-size="10" letter-spacing="1.2" fill="#CFE3E2">TABLE DE FAITS</text>
+<text x="544" y="257" font-size="16" font-weight="700" fill="#FFFFFF">fact_commande</text>
+<rect x="542" y="268.0" width="28" height="18" rx="4" fill="#E07A2F"/>
+<text x="556" y="281.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="580" y="282.0" font-size="14" fill="#1B2631" font-weight="600">id_commande</text>
+<text x="896" y="282.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="540" y1="290.0" x2="900" y2="290.0" stroke="#EEF1F3"/>
+<rect x="542" y="294.0" width="28" height="18" rx="4" fill="#3D5A99"/>
+<text x="556" y="307.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="580" y="308.0" font-size="14" fill="#1B2631" font-weight="400">date_key</text>
+<text x="896" y="308.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="540" y1="316.0" x2="900" y2="316.0" stroke="#EEF1F3"/>
+<rect x="542" y="320.0" width="28" height="18" rx="4" fill="#3D5A99"/>
+<text x="556" y="333.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="580" y="334.0" font-size="14" fill="#1B2631" font-weight="400">heure_key</text>
+<text x="896" y="334.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<line x1="540" y1="342.0" x2="900" y2="342.0" stroke="#EEF1F3"/>
+<rect x="542" y="346.0" width="28" height="18" rx="4" fill="#3D5A99"/>
+<text x="556" y="359.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="580" y="360.0" font-size="14" fill="#1B2631" font-weight="400">fournisseur_key</text>
+<text x="896" y="360.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="540" y1="368.0" x2="900" y2="368.0" stroke="#EEF1F3"/>
+<rect x="542" y="372.0" width="28" height="18" rx="4" fill="#3D5A99"/>
+<text x="556" y="385.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="580" y="386.0" font-size="14" fill="#1B2631" font-weight="400">adresse_key</text>
+<text x="896" y="386.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="540" y1="394.0" x2="900" y2="394.0" stroke="#EEF1F3"/>
+<rect x="542" y="398.0" width="28" height="18" rx="4" fill="#3D5A99"/>
+<text x="556" y="411.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="580" y="412.0" font-size="14" fill="#1B2631" font-weight="400">pays_origine_key</text>
+<text x="896" y="412.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="540" y1="420.0" x2="900" y2="420.0" stroke="#EEF1F3"/>
+<rect x="542" y="424.0" width="28" height="18" rx="4" fill="#3D5A99"/>
+<text x="556" y="437.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="580" y="438.0" font-size="14" fill="#1B2631" font-weight="400">pays_livraison_key</text>
+<text x="896" y="438.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<rect x="531" y="446.0" width="378" height="26" fill="#EAF5F4"/>
+<line x1="540" y1="446.0" x2="900" y2="446.0" stroke="#EEF1F3"/>
+<rect x="542" y="450.0" width="28" height="18" rx="4" fill="#0E7C7B"/>
+<text x="556" y="463.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+<text x="580" y="464.0" font-size="14" fill="#1B2631" font-weight="400">qte</text>
+<text x="896" y="464.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">NUMERIC(12,2)</text>
+<rect x="531" y="472.0" width="378" height="26" fill="#EAF5F4"/>
+<line x1="540" y1="472.0" x2="900" y2="472.0" stroke="#EEF1F3"/>
+<rect x="542" y="476.0" width="28" height="18" rx="4" fill="#0E7C7B"/>
+<text x="556" y="489.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+<text x="580" y="490.0" font-size="14" fill="#1B2631" font-weight="400">prix_commande</text>
+<text x="896" y="490.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">NUMERIC(14,4)</text>
+<rect x="531" y="498.0" width="378" height="26" fill="#EAF5F4"/>
+<line x1="540" y1="498.0" x2="900" y2="498.0" stroke="#EEF1F3"/>
+<rect x="542" y="502.0" width="28" height="18" rx="4" fill="#0E7C7B"/>
+<text x="556" y="515.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+<text x="580" y="516.0" font-size="14" fill="#1B2631" font-weight="400">temps_livraison_min</text>
+<text x="896" y="516.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">NUMERIC(8,2)</text>
+<rect x="531" y="524.0" width="378" height="26" fill="#EAF5F4"/>
+<line x1="540" y1="524.0" x2="900" y2="524.0" stroke="#EEF1F3"/>
+<rect x="542" y="528.0" width="28" height="18" rx="4" fill="#0E7C7B"/>
+<text x="556" y="541.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+<text x="580" y="542.0" font-size="14" fill="#1B2631" font-weight="400">prix_unitaire</text>
+<text x="896" y="542.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">NUMERIC(14,4)</text>
+<rect x="1083" y="94" width="340" height="106" rx="10" fill="#000" opacity="0.06"/>
+<rect x="1080" y="90" width="340" height="106" rx="10" fill="#FFFFFF" stroke="#10262E" stroke-width="1.5"/>
+<path d="M1080,100 a10,10 0 0 1 10,-10 h320 a10,10 0 0 1 10,10 v34 h-340 z" fill="#10262E"/>
+<text x="1094" y="109" font-size="10" letter-spacing="1.2" fill="#CFE3E2">DIMENSION</text>
+<text x="1094" y="127" font-size="16" font-weight="700" fill="#FFFFFF">dim_fournisseur</text>
+<rect x="1092" y="138.0" width="28" height="18" rx="4" fill="#E07A2F"/>
+<text x="1106" y="151.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1130" y="152.0" font-size="14" fill="#1B2631" font-weight="600">fournisseur_key</text>
+<text x="1406" y="152.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="1090" y1="160.0" x2="1410" y2="160.0" stroke="#EEF1F3"/>
+<text x="1130" y="178.0" font-size="14" fill="#1B2631" font-weight="400">nom_fournisseur</text>
+<text x="1406" y="178.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">VARCHAR(100)</text>
+<rect x="1083" y="264" width="340" height="106" rx="10" fill="#000" opacity="0.06"/>
+<rect x="1080" y="260" width="340" height="106" rx="10" fill="#FFFFFF" stroke="#10262E" stroke-width="1.5"/>
+<path d="M1080,270 a10,10 0 0 1 10,-10 h320 a10,10 0 0 1 10,10 v34 h-340 z" fill="#10262E"/>
+<text x="1094" y="279" font-size="10" letter-spacing="1.2" fill="#CFE3E2">DIMENSION</text>
+<text x="1094" y="297" font-size="16" font-weight="700" fill="#FFFFFF">dim_adresse</text>
+<rect x="1092" y="308.0" width="28" height="18" rx="4" fill="#E07A2F"/>
+<text x="1106" y="321.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1130" y="322.0" font-size="14" fill="#1B2631" font-weight="600">adresse_key</text>
+<text x="1406" y="322.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="1090" y1="330.0" x2="1410" y2="330.0" stroke="#EEF1F3"/>
+<text x="1130" y="348.0" font-size="14" fill="#1B2631" font-weight="400">adresse</text>
+<text x="1406" y="348.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">VARCHAR(150)</text>
+<rect x="1083" y="474" width="340" height="132" rx="10" fill="#000" opacity="0.06"/>
+<rect x="1080" y="470" width="340" height="132" rx="10" fill="#FFFFFF" stroke="#10262E" stroke-width="1.5"/>
+<path d="M1080,480 a10,10 0 0 1 10,-10 h320 a10,10 0 0 1 10,10 v34 h-340 z" fill="#10262E"/>
+<text x="1094" y="489" font-size="10" letter-spacing="1.2" fill="#CFE3E2">DIMENSION</text>
+<text x="1094" y="507" font-size="16" font-weight="700" fill="#FFFFFF">dim_pays</text>
+<rect x="1092" y="518.0" width="28" height="18" rx="4" fill="#E07A2F"/>
+<text x="1106" y="531.0" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="1130" y="532.0" font-size="14" fill="#1B2631" font-weight="600">pays_key</text>
+<text x="1406" y="532.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">INTEGER</text>
+<line x1="1090" y1="540.0" x2="1410" y2="540.0" stroke="#EEF1F3"/>
+<text x="1130" y="558.0" font-size="14" fill="#1B2631" font-weight="400">code_pays</text>
+<text x="1406" y="558.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">SMALLINT</text>
+<line x1="1090" y1="566.0" x2="1410" y2="566.0" stroke="#EEF1F3"/>
+<text x="1130" y="584.0" font-size="14" fill="#1B2631" font-weight="400">libelle_pays</text>
+<text x="1406" y="584.0" font-size="12" fill="#5B6B76" text-anchor="end" font-family="Consolas, monospace">VARCHAR(50)</text>
+<rect x="40" y="673" width="28" height="18" rx="4" fill="#E07A2F"/>
+<text x="54" y="686" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">PK</text>
+<text x="76" y="686" font-size="13" fill="#1B2631">Clé primaire</text>
+<rect x="210" y="673" width="28" height="18" rx="4" fill="#3D5A99"/>
+<text x="224" y="686" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">FK</text>
+<text x="246" y="686" font-size="13" fill="#1B2631">Clé étrangère</text>
+<rect x="380" y="673" width="28" height="18" rx="4" fill="#0E7C7B"/>
+<text x="394" y="686" font-size="10" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+<text x="416" y="686" font-size="13" fill="#1B2631">Mesure</text>
+<text x="550" y="686" font-size="13" fill="#1B2631">N — 1 : plusieurs commandes pour un membre de dimension</text>
+</svg>
