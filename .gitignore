@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+config.json
+.streamlit/secrets.toml
+# Raw source data (P1–P11) stays local: download it from the course link
+data/*
+!data/.gitkeep
+exports/
+*.log
+.ipynb_checkpoints/
+.DS_Store

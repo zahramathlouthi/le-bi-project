@@ -1,0 +1,14 @@
+-- LE&BI data warehouse – PostgreSQL DDL. Owner: Member 1.
+-- Frozen after the Saturday kick-off: change table/column names only with both members' agreement.
+
+-- Example shape (replace with your real dimensions and fact table):
+-- CREATE TABLE dim_date (
+--     date_id     INTEGER PRIMARY KEY,   -- yyyymmdd
+--     full_date   DATE NOT NULL,
+--     day         SMALLINT, month SMALLINT, quarter SMALLINT, year SMALLINT
+-- );
+-- CREATE TABLE fact_xxx (
+--     date_id     INTEGER REFERENCES dim_date(date_id),
+--     ...
+--     measure_1   NUMERIC(12,2)
+-- );
