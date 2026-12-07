@@ -1,5 +1,9 @@
 """Entry point: defines the navigation menu and the home page. Logic lives in the
 modules, each page lives in pages/. Run with:  streamlit run app.py"""
+# pygrametl must be imported before atoti and scikit-learn. On import it tries to set
+# multiprocessing's start method; once another library has set it, that raises
+# RuntimeError and the ETL pages crash if they are opened after OLAP or Prévision.
+import pygrametl.tables  # noqa: F401  (imported early on purpose)
 import streamlit as st
 
 import style

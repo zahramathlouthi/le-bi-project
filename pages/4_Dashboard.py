@@ -70,6 +70,9 @@ with st.container(border=True):
     fig = px.area(per_year, x="annee", y="valeur", markers=True,
                   labels={"annee": "Année", "valeur": "Valeur"})
     fig.update_traces(line=dict(width=2.5), fillcolor="rgba(14,124,123,0.10)")
+    # Whole years only on the axis (no "2,000.5"); one tick per year when few years are shown
+    fig.update_xaxes(tickformat="d", dtick=1 if hi - lo <= 12 else None,
+                     range=[per_year["annee"].min() - 0.4, per_year["annee"].max() + 0.4])
     st.plotly_chart(style.style_fig(fig, 320), width="stretch")
 
 left, right = st.columns(2)
