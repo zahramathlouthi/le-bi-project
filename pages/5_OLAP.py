@@ -11,19 +11,35 @@ import style
 style.page_header("Analyse OLAP", "Explorez le cube : changez de niveau, découpez, filtrez.")
 
 
-@st.cache_resource(show_spinner="Démarrage du moteur OLAP atoti (environ 30 secondes, une seule fois)…")
-def get_cube(cfg):
-    """Start atoti once and keep the cube in memory for every visit."""
-    orders = dashboard.load_orders(cfg)
-    session, cube = olap.build_cube(orders)
-    return session, cube, orders
+@st.cache_data(show_spinner="Chargement des commandes…")
+def get_orders(cfg):
+    """Read the warehouse once. The ETL and Run-all pages clear this cache after a load."""
+    return dashboard.load_orders(cfg)
+
+
+@st.cache_resource(max_entries=1, show_spinner="Démarrage du moteur OLAP atoti (environ 30 secondes)…")
+def get_cube(fingerprint, _orders):
+    """Build the cube once per version of the data and keep it in memory between visits.
+
+    `fingerprint` changes when the ETL reloads the warehouse, so a new cube is built;
+    max_entries=1 drops the old one. The leading _ tells Streamlit not to hash the orders.
+    """
+    return olap.build_cube(_orders)
 
 
 try:
-    session, cube, orders = get_cube(db.load_config())
+    orders = get_orders(db.load_config())
 except ConnectionError as e:
     st.error(f"Impossible de lire l'entrepôt de données. {e}", icon=":material/error:")
     st.stop()
+
+if orders.empty:
+    st.warning("L'entrepôt est vide. Lancez l'ETL depuis la page ETL.", icon=":material/info:")
+    st.stop()
+
+fingerprint = (len(orders), round(float(orders["prix_commande"].sum()), 2))
+try:
+    session, cube = get_cube(fingerprint, orders)
 except Exception as e:  # atoti/Java failed to start
     st.error(f"Le moteur OLAP n'a pas pu démarrer : {e}", icon=":material/error:")
     st.stop()
